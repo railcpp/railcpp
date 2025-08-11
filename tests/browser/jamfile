@@ -1,0 +1,28 @@
+import pkg-config ;
+using pkg-config ;
+
+path-constant include-path : ../../include ;
+
+pkg-config.import qt-widgets : requirements <name>Qt6Widgets ;
+pkg-config.import qt-webengine-widgets : requirements <name>Qt6WebEngineWidgets ;
+
+alias qt-webengine : qt-widgets qt-webengine-widgets ;
+
+project
+:
+	requirements
+		<library>qt-webengine
+		<cxxflags>"-I$(include-path)"
+;
+
+progs =
+	google
+	no-proxy
+;
+
+for prog in $(progs)
+{
+	echo "Build app: $(prog) ..." ;
+	exe $(prog) : $(prog).cpp ;
+}
+
